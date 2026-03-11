@@ -7,6 +7,8 @@
 		"build": "vite build && node scripts/copy-to-resources.js"
 	},
 	"dependencies": {
+		"@hugeicons/core-free-icons": "^4.0.0",
+		"@hugeicons/react": "^1.1.5",
 		"preact": "^10.26.4"
 	},
 	"devDependencies": {

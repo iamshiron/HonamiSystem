@@ -1,5 +1,7 @@
 import type { DailyWeatherData } from "../types";
-import { conditionColors } from "../weather-utils";
+import { conditionColors, getConditionIcon } from "../weather-utils";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { SunriseIcon, SunsetIcon } from "@hugeicons/core-free-icons";
 
 interface DailyWidgetProps {
     data: DailyWeatherData;
@@ -7,13 +9,14 @@ interface DailyWidgetProps {
 
 export function DailyWidget({ data }: DailyWidgetProps) {
     const currentColor = conditionColors[data.condition];
+    const CurrentIcon = getConditionIcon(data.condition);
 
     return (
         <div class="w-[420px] bg-card border border-border rounded-lg shadow-sm">
             <div class="border-b border-border/50 pb-3 px-4 pt-4">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2 font-semibold">
-                        <span class={`text-lg ${currentColor}`}>☀</span>
+                        <HugeiconsIcon icon={CurrentIcon} className={`text-lg ${currentColor}`} size={18} />
                         <span class="text-base">Today's Weather</span>
                     </div>
                     <span class="text-xs text-muted-foreground">{data.date}</span>
@@ -31,7 +34,7 @@ export function DailyWidget({ data }: DailyWidgetProps) {
 
                 <div class="flex items-center justify-center gap-6 mb-4 pb-3 border-b border-border/50">
                     <div class="flex items-center gap-2">
-                        <span class="text-base">🌅</span>
+                        <HugeiconsIcon icon={SunriseIcon} className="text-amber-400" size={18} />
                         <div class="text-center">
                             <p class="text-[10px] text-muted-foreground">Sunrise</p>
                             <p class="text-xs font-medium">{data.sunrise}</p>
@@ -39,7 +42,7 @@ export function DailyWidget({ data }: DailyWidgetProps) {
                     </div>
                     <div class="h-6 w-px bg-border" />
                     <div class="flex items-center gap-2">
-                        <span class="text-base">🌇</span>
+                        <HugeiconsIcon icon={SunsetIcon} className="text-orange-400" size={18} />
                         <div class="text-center">
                             <p class="text-[10px] text-muted-foreground">Sunset</p>
                             <p class="text-xs font-medium">{data.sunset}</p>
@@ -50,6 +53,7 @@ export function DailyWidget({ data }: DailyWidgetProps) {
                 <div class="flex gap-1 overflow-x-auto pb-1">
                     {data.hourly.map((hour) => {
                         const color = conditionColors[hour.condition];
+                        const icon = getConditionIcon(hour.condition);
                         const isCurrentHour = hour.hour === data.currentHour;
                         return (
                             <div
@@ -66,14 +70,7 @@ export function DailyWidget({ data }: DailyWidgetProps) {
                                 >
                                     {hour.hour}
                                 </span>
-                                <span class={`text-sm ${color}`}>
-                                    {hour.condition === "sunny" && "☀"}
-                                    {hour.condition === "cloudy" && "☁"}
-                                    {hour.condition === "rainy" && "🌧"}
-                                    {hour.condition === "snowy" && "❄"}
-                                    {hour.condition === "stormy" && "⛈"}
-                                    {hour.condition === "partly-cloudy" && "⛅"}
-                                </span>
+                                <HugeiconsIcon icon={icon} className={`text-sm ${color}`} size={16} />
                                 <span
                                     class={`text-xs ${isCurrentHour ? "font-medium" : ""}`}
                                 >

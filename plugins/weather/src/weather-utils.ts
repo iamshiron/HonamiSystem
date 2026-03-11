@@ -1,12 +1,21 @@
+import {
+    Sun01Icon,
+    CloudIcon,
+    RainIcon,
+    SnowIcon,
+    CloudAngledZapIcon,
+    SunCloud02Icon,
+} from "@hugeicons/core-free-icons";
 import type { WeatherCondition } from "./types.ts";
+import type { IconSvgElement } from "@hugeicons/react";
 
-const conditionIcons: Record<WeatherCondition, string> = {
-    sunny: "☀",
-    cloudy: "☁",
-    rainy: "🌧",
-    snowy: "❄",
-    stormy: "⛈",
-    "partly-cloudy": "⛅",
+const conditionIcons: Record<WeatherCondition, IconSvgElement> = {
+    sunny: Sun01Icon,
+    cloudy: CloudIcon,
+    rainy: RainIcon,
+    snowy: SnowIcon,
+    stormy: CloudAngledZapIcon,
+    "partly-cloudy": SunCloud02Icon,
 };
 
 const conditionColors: Record<WeatherCondition, string> = {
@@ -27,7 +36,7 @@ const conditionBackgrounds: Record<WeatherCondition, string> = {
     "partly-cloudy": "bg-amber-400/10",
 };
 
-export function getConditionIcon(condition: WeatherCondition): string {
+export function getConditionIcon(condition: WeatherCondition): IconSvgElement {
     return conditionIcons[condition];
 }
 

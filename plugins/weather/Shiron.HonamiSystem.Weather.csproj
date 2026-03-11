@@ -4,10 +4,16 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+        <DefaultItemExcludes>$(DefaultItemExcludes);node_modules\**;dist\**</DefaultItemExcludes>
     </PropertyGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\..\backend\sdk\Shiron.HonamiSystem.SDK.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Watch Remove="**/*" />
+        <Watch Include="**/*.cs" Exclude="node_modules\**;dist\**" />
     </ItemGroup>
 
     <ItemGroup>

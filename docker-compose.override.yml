@@ -29,6 +29,7 @@ services:
       - /src/backend/sdk/obj
       - /src/plugins/weather/bin
       - /src/plugins/weather/obj
+      - /src/plugins/weather/node_modules
 
   web:
     build:

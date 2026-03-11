@@ -1,5 +1,6 @@
 import type { WeeklyWeatherData } from "../types";
-import { conditionColors } from "../weather-utils";
+import { conditionColors, getConditionIcon } from "../weather-utils";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 interface WeeklyWidgetProps {
     data: WeeklyWeatherData;
@@ -20,6 +21,7 @@ export function WeeklyWidget({ data }: WeeklyWidgetProps) {
                 <div class="space-y-1">
                     {data.days.map((day) => {
                         const color = conditionColors[day.condition];
+                        const icon = getConditionIcon(day.condition);
                         return (
                             <div
                                 class="flex items-center gap-3 px-2 py-1.5 rounded-md hover:bg-muted/50 transition-colors"
@@ -30,14 +32,7 @@ export function WeeklyWidget({ data }: WeeklyWidgetProps) {
                                 <div class="w-14 text-[10px] text-muted-foreground/60">
                                     {day.date}
                                 </div>
-                                <span class={`text-lg ${color}`}>
-                                    {day.condition === "sunny" && "☀"}
-                                    {day.condition === "cloudy" && "☁"}
-                                    {day.condition === "rainy" && "🌧"}
-                                    {day.condition === "snowy" && "❄"}
-                                    {day.condition === "stormy" && "⛈"}
-                                    {day.condition === "partly-cloudy" && "⛅"}
-                                </span>
+                                <HugeiconsIcon icon={icon} className={`text-lg ${color}`} size={20} />
                                 <div class="flex-1 flex items-center justify-end gap-2">
                                     <div class="flex items-center gap-1 w-12 justify-end">
                                         <span class="text-xs text-muted-foreground">
