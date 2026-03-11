@@ -5,7 +5,9 @@ using Shiron.HonamiSystem.DB;
 using Shiron.HonamiSystem.DB.Schema;
 using Shiron.HonamiSystem.Server.DTOs;
 using Shiron.HonamiSystem.Server.Endpoints;
+using Shiron.HonamiSystem.Server.Plugins;
 using Shiron.HonamiSystem.Server.Services;
+using Shiron.HonamiSystem.Weather;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
@@ -21,6 +23,7 @@ builder.Services.AddIdentity<User, IdentityRole<Guid>>(c => {
 }).AddEntityFrameworkStores<HonamiDB>().AddDefaultTokenProviders();
 
 builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
+builder.Services.AddSingleton<PluginRegistry>();
 builder.Services.AddDbContext<HonamiDB>((p, c) => {
     var configService = p.GetRequiredService<IDatabaseService>();
     var dynamicConnectionString = configService.BuildConnectionString();
@@ -92,12 +95,17 @@ if (app.Environment.IsDevelopment()) {
     });
 }
 
+var pluginRegistry = app.Services.GetRequiredService<PluginRegistry>();
+pluginRegistry.RegisterPlugin(new WeatherPlugin());
+pluginRegistry.InitializePlugins();
+
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapAuthEndpoints();
+app.MapWidgetEndpoints(pluginRegistry);
 
 app.MapGet("/health", () => Results.Ok(new { Status = "OK" }));
 

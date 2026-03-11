@@ -1,0 +1,11 @@
+# Build outputs
+dist/
+bin/
+obj/
+node_modules/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo

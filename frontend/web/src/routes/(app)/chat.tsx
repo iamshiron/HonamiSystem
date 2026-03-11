@@ -18,15 +18,10 @@ import {
 	GitBranchIcon,
 } from "@hugeicons/core-free-icons";
 import { cn } from "#/lib/utils";
-import type {
-	WidgetType,
-	WidgetData,
-	WeeklyWeatherData,
-	DailyWeatherData,
-} from "#/types/widgets.ts";
+import type { WidgetType, WidgetData, WeeklyWeatherData, DailyWeatherData } from "#/types/widgets.ts";
 import { TextWidget } from "#/components/widgets/TextWidget.tsx";
-import { WeeklyWeatherWidget } from "#/components/widgets/WeeklyWeatherWidget.tsx";
-import { DailyWeatherWidget } from "#/components/widgets/DailyWeatherWidget.tsx";
+import { WidgetRenderer } from "#/components/WidgetRenderer.tsx";
+import { widgetLoader } from "#/lib/widget-loader.ts";
 
 export const Route = createFileRoute("/(app)/chat")({
 	component: ChatPage,
@@ -56,32 +51,17 @@ function MessageWidgetRenderer({ message }: { message: Message }) {
 	switch (message.widgetType) {
 		case "text":
 			return <TextWidget content={message.content} />;
-		case "weather-weekly":
-			return message.widgetData ? (
-				<>
-					<TextWidget content={message.content} />
-					<div className="mt-3">
-						<WeeklyWeatherWidget
-							data={message.widgetData as WeeklyWeatherData}
-						/>
-					</div>
-				</>
-			) : (
-				<TextWidget content={message.content} />
-			);
-		case "weather-daily":
-			return message.widgetData ? (
-				<>
-					<TextWidget content={message.content} />
-					<div className="mt-3">
-						<DailyWeatherWidget data={message.widgetData as DailyWeatherData} />
-					</div>
-				</>
-			) : (
-				<TextWidget content={message.content} />
-			);
 		default:
-			return <TextWidget content={message.content} />;
+			return message.widgetData ? (
+				<>
+					<TextWidget content={message.content} />
+					<div className="mt-3">
+						<WidgetRenderer type={message.widgetType} data={message.widgetData} />
+					</div>
+				</>
+			) : (
+				<TextWidget content={message.content} />
+			);
 	}
 }
 
@@ -168,6 +148,10 @@ function ChatPage() {
 	const [copiedId, setCopiedId] = useState<string | null>(null);
 	const scrollRef = useRef<HTMLDivElement>(null);
 	const inputRef = useRef<HTMLTextAreaElement>(null);
+
+	useEffect(() => {
+		widgetLoader.initialize().catch(console.error);
+	}, []);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: Messages is required so the chat automatically scrolls to the latest message
 	useEffect(() => {

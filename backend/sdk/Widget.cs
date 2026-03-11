@@ -1,6 +1,4 @@
 ﻿namespace Shiron.HonamiSystem.SDK;
 
-public class Class1
-{
-
+public abstract class Widget {
 }

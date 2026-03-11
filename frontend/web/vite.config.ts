@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
 const PORT = parseInt(process.env.PORT ?? "1910", 10) ?? 1910;
+const API_URL = process.env.API_URL ?? "http://api:1920";
 
 const config = defineConfig({
 	plugins: [
@@ -24,6 +25,12 @@ const config = defineConfig({
 		hmr: {
 			host: "127.0.0.1",
 			port: PORT,
+		},
+		proxy: {
+			"/api": {
+				target: API_URL,
+				changeOrigin: true,
+			},
 		},
 	},
 });

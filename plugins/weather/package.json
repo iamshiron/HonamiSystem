@@ -1,0 +1,19 @@
+{
+	"name": "@honami-system/plugin-weather",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite build --watch",
+		"build": "vite build && node scripts/copy-to-resources.js"
+	},
+	"dependencies": {
+		"preact": "^10.26.4"
+	},
+	"devDependencies": {
+		"@preact/preset-vite": "^2.10.1",
+		"@tailwindcss/vite": "^4.1.18",
+		"tailwindcss": "^4.1.18",
+		"typescript": "^5.7.2",
+		"vite": "^7.3.1"
+	}
+}

@@ -21,6 +21,7 @@
         <ProjectReference Include="..\db\Shiron.HonamiSystem.DB.csproj"/>
         <ProjectReference Include="..\engine\Shiron.HonamiSystem.Engine.csproj"/>
         <ProjectReference Include="..\sdk\Shiron.HonamiSystem.SDK.csproj"/>
+        <ProjectReference Include="..\..\plugins\weather\Shiron.HonamiSystem.Weather.csproj"/>
     </ItemGroup>
 
 </Project>

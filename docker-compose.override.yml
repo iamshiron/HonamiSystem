@@ -18,6 +18,7 @@ services:
       - "${HONAMI_API_PORT:-1920}:${HONAMI_API_PORT:-1920}"
     volumes:
       - ./backend:/src/backend
+      - ./plugins:/src/plugins
       - /src/backend/server/bin
       - /src/backend/server/obj
       - /src/backend/db/bin
@@ -26,6 +27,8 @@ services:
       - /src/backend/engine/obj
       - /src/backend/sdk/bin
       - /src/backend/sdk/obj
+      - /src/plugins/weather/bin
+      - /src/plugins/weather/obj
 
   web:
     build:

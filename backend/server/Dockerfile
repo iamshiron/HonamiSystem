@@ -14,10 +14,12 @@ COPY backend/server/Shiron.HonamiSystem.Server.csproj ./backend/server/
 COPY backend/db/Shiron.HonamiSystem.DB.csproj ./backend/db/
 COPY backend/engine/Shiron.HonamiSystem.Engine.csproj ./backend/engine/
 COPY backend/sdk/Shiron.HonamiSystem.SDK.csproj ./backend/sdk/
+COPY plugins/weather/Shiron.HonamiSystem.Weather.csproj ./plugins/weather/
 
 RUN dotnet restore "./backend/server/Shiron.HonamiSystem.Server.csproj"
 
 COPY backend ./backend
+COPY plugins ./plugins
 
 FROM base AS development
 WORKDIR /src/backend/server
