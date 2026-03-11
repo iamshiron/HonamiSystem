@@ -5,5 +5,9 @@ export const Route = createFileRoute('/(app)/chat')({
 })
 
 function RouteComponent() {
-    return <div>Hello "/(app)/chat"!</div>
+    return (
+        <div>
+            
+        </div>
+    );
 }
