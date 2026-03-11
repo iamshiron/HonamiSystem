@@ -86,7 +86,7 @@ function RouteComponent() {
                 </aside>
 
                 {/* Main Content Area */}
-                <main className="flex-1 overflow-auto bg-background-2 rounded-tl-lg p-1">
+                <main className="flex-1 overflow-auto bg-background-2 rounded-tl-lg">
                     <Outlet/>
                 </main>
             </div>
