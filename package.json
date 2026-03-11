@@ -1,0 +1,31 @@
+{
+  "name": "@honami-system/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "format": "biome format --write"
+  },
+  "private": true,
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.6",
+    "@nx/dotnet": "22.5.4",
+    "@nx/js": "22.5.4",
+    "@nx/react": "22.5.4",
+    "@nx/vite": "22.5.4",
+    "@nx/web": "22.5.4",
+    "@swc-node/register": "~1.11.1",
+    "@swc/core": "~1.15.5",
+    "@swc/helpers": "~0.5.18",
+    "@vitest/ui": "^3.0.0",
+    "jiti": "2.4.2",
+    "nx": "22.5.4",
+    "tslib": "^2.3.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

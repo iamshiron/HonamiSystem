@@ -1,0 +1,44 @@
+services:
+  adminer:
+    image: adminer:latest
+    depends_on:
+      - db
+    ports:
+      - "${HONAMI_ADMINER_PORT:-1903}:8080"
+
+  api:
+    build:
+      target: development
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ADMIN_EMAIL: ${HONAMI_ADMIN_EMAIL:-admin@honami.local}
+      ADMIN_PASSWORD: ${HONAMI_ADMIN_PASSWORD:-honami_dev}
+      PORT: ${HONAMI_API_PORT:-1920}
+    ports:
+      - "${HONAMI_API_PORT:-1920}:${HONAMI_API_PORT:-1920}"
+    volumes:
+      - ./backend:/src/backend
+      - /src/backend/server/bin
+      - /src/backend/server/obj
+      - /src/backend/db/bin
+      - /src/backend/db/obj
+      - /src/backend/engine/bin
+      - /src/backend/engine/obj
+      - /src/backend/sdk/bin
+      - /src/backend/sdk/obj
+
+  web:
+    build:
+      target: development
+    environment:
+      NODE_ENV: development
+      VITE_API_URL: ${HONAMI_API_URL:-http://localhost:1920}
+      PORT: ${HONAMI_WEB_PORT:-1910}
+    ports:
+      - "${HONAMI_WEB_PORT:-1910}:${HONAMI_WEB_PORT:-1910}"
+    volumes:
+      - ./frontend/web:/app/frontend/web
+      - ./tsconfig.json:/app/tsconfig.json:ro
+      - ./tsconfig.base.json:/app/tsconfig.base.json:ro
+      - /app/node_modules
+      - /app/frontend/web/node_modules

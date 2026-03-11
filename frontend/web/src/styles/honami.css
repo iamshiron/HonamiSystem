@@ -1,0 +1,568 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;600;700&display=swap");
+
+.honami-container {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	font-family: "Noto Sans JP", "Zen Kaku Gothic New", sans-serif;
+	background: #0a0e1a;
+}
+
+.honami-background {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+}
+
+.honami-gradient-layer {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(
+			ellipse at 20% 20%,
+			rgba(99, 102, 241, 0.15) 0%,
+			transparent 50%
+		),
+		radial-gradient(
+			ellipse at 80% 80%,
+			rgba(236, 72, 153, 0.1) 0%,
+			transparent 50%
+		),
+		radial-gradient(
+			ellipse at 50% 100%,
+			rgba(59, 130, 246, 0.12) 0%,
+			transparent 40%
+		),
+		linear-gradient(180deg, #0a0e1a 0%, #0f172a 50%, #1e1b4b 100%);
+}
+
+.honami-grid-pattern {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+	background-size: 60px 60px;
+	mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.honami-glow-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	opacity: 0.6;
+	animation: honami-float 20s ease-in-out infinite;
+}
+
+.honami-glow-orb-1 {
+	width: 400px;
+	height: 400px;
+	background: radial-gradient(
+		circle,
+		rgba(99, 102, 241, 0.4) 0%,
+		transparent 70%
+	);
+	top: -100px;
+	right: -100px;
+	animation-delay: 0s;
+}
+
+.honami-glow-orb-2 {
+	width: 300px;
+	height: 300px;
+	background: radial-gradient(
+		circle,
+		rgba(236, 72, 153, 0.3) 0%,
+		transparent 70%
+	);
+	bottom: -50px;
+	left: -50px;
+	animation-delay: -7s;
+}
+
+.honami-glow-orb-3 {
+	width: 350px;
+	height: 350px;
+	background: radial-gradient(
+		circle,
+		rgba(59, 130, 246, 0.35) 0%,
+		transparent 70%
+	);
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	animation-delay: -14s;
+}
+
+.honami-noise-overlay {
+	position: absolute;
+	inset: 0;
+	opacity: 0.015;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+	pointer-events: none;
+}
+
+@keyframes honami-float {
+	0%,
+	100% {
+		transform: translate(0, 0) scale(1);
+	}
+	33% {
+		transform: translate(30px, -30px) scale(1.1);
+	}
+	66% {
+		transform: translate(-20px, 20px) scale(0.95);
+	}
+}
+
+.honami-sidebar-toggle {
+	position: fixed;
+	top: 1rem;
+	left: 1rem;
+	z-index: 100;
+}
+
+.honami-icon-button {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	border: 1px solid rgba(99, 102, 241, 0.2);
+	background: rgba(15, 23, 42, 0.8);
+	backdrop-filter: blur(12px);
+	color: #e0e7ff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.honami-icon-button:hover {
+	background: rgba(99, 102, 241, 0.2);
+	border-color: rgba(99, 102, 241, 0.4);
+	transform: translateY(-2px);
+}
+
+.honami-sidebar {
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 100vh;
+	width: 280px;
+	background: rgba(10, 14, 26, 0.95);
+	backdrop-filter: blur(20px);
+	border-right: 1px solid rgba(99, 102, 241, 0.1);
+	transform: translateX(-100%);
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	z-index: 90;
+	display: flex;
+	flex-direction: column;
+}
+
+.honami-sidebar.open {
+	transform: translateX(0);
+}
+
+.honami-sidebar-content {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: 1.5rem;
+}
+
+.honami-sidebar-header {
+	margin-bottom: 2rem;
+}
+
+.honami-logo {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.honami-logo-icon {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	animation: honami-pulse 3s ease-in-out infinite;
+}
+
+@keyframes honami-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+	}
+	50% {
+		box-shadow: 0 0 30px rgba(236, 72, 153, 0.5);
+	}
+}
+
+.honami-logo-text {
+	font-size: 1.5rem;
+	font-weight: 600;
+	background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.honami-new-chat {
+	margin-bottom: 1.5rem;
+}
+
+.honami-new-chat-button {
+	width: 100%;
+	padding: 0.875rem 1.25rem;
+	border-radius: 12px;
+	border: 1px solid rgba(99, 102, 241, 0.3);
+	background: linear-gradient(
+		135deg,
+		rgba(99, 102, 241, 0.1) 0%,
+		rgba(236, 72, 153, 0.1) 100%
+	);
+	color: #e0e7ff;
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.honami-new-chat-button:hover {
+	background: linear-gradient(
+		135deg,
+		rgba(99, 102, 241, 0.2) 0%,
+		rgba(236, 72, 153, 0.2) 100%
+	);
+	border-color: rgba(99, 102, 241, 0.5);
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(99, 102, 241, 0.2);
+}
+
+.honami-conversations {
+	flex: 1;
+	overflow-y: auto;
+}
+
+.honami-conversation-item {
+	padding: 0.875rem 1rem;
+	border-radius: 10px;
+	margin-bottom: 0.5rem;
+	color: #94a3b8;
+	font-size: 0.875rem;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	border: 1px solid transparent;
+}
+
+.honami-conversation-item:hover {
+	background: rgba(99, 102, 241, 0.1);
+	color: #e0e7ff;
+}
+
+.honami-conversation-item.active {
+	background: rgba(99, 102, 241, 0.15);
+	color: #e0e7ff;
+	border-color: rgba(99, 102, 241, 0.3);
+}
+
+.honami-sidebar-footer {
+	padding-top: 1.5rem;
+	border-top: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.honami-user {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: #cbd5e1;
+	font-size: 0.875rem;
+}
+
+.honami-user-avatar {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+}
+
+.honami-main {
+	position: relative;
+	z-index: 10;
+	height: 100vh;
+	display: flex;
+	flex-direction: column;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 1rem 1.5rem;
+}
+
+.honami-header {
+	text-align: center;
+	padding: 2rem 0;
+	animation: honami-fade-in 0.8s ease-out;
+}
+
+.honami-header-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	font-size: 1.75rem;
+	font-weight: 600;
+	color: #e0e7ff;
+	margin-bottom: 0.5rem;
+}
+
+.honami-header-title svg {
+	color: #6366f1;
+	animation: honami-sparkle 2s ease-in-out infinite;
+}
+
+@keyframes honami-sparkle {
+	0%,
+	100% {
+		transform: rotate(0deg) scale(1);
+		filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.6));
+	}
+	50% {
+		transform: rotate(180deg) scale(1.1);
+		filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.8));
+	}
+}
+
+.honami-header-subtitle {
+	font-size: 1rem;
+	color: #64748b;
+	letter-spacing: 0.2em;
+	font-weight: 300;
+}
+
+@keyframes honami-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.honami-messages {
+	flex: 1;
+	overflow-y: auto;
+	padding: 1rem 0;
+	scroll-behavior: smooth;
+}
+
+.honami-message {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+	animation: honami-slide-in 0.4s ease-out;
+}
+
+@keyframes honami-slide-in {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.honami-message.user {
+	flex-direction: row-reverse;
+}
+
+.honami-message-avatar {
+	width: 36px;
+	height: 36px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.honami-message.assistant .honami-message-avatar {
+	background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+	color: white;
+	box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.honami-message.user .honami-message-avatar {
+	background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+	color: white;
+}
+
+.honami-user-avatar-small {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: white;
+}
+
+.honami-message-content {
+	max-width: 70%;
+	padding: 1rem 1.25rem;
+	border-radius: 16px;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.honami-message.assistant .honami-message-content {
+	background: rgba(30, 27, 75, 0.6);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(99, 102, 241, 0.15);
+	color: #e2e8f0;
+	border-bottom-left-radius: 4px;
+}
+
+.honami-message.user .honami-message-content {
+	background: linear-gradient(
+		135deg,
+		rgba(99, 102, 241, 0.2) 0%,
+		rgba(236, 72, 153, 0.2) 100%
+	);
+	border: 1px solid rgba(99, 102, 241, 0.25);
+	color: #e0e7ff;
+	border-bottom-right-radius: 4px;
+}
+
+.honami-typing-indicator {
+	display: flex;
+	gap: 0.375rem;
+	padding: 0.5rem 0;
+}
+
+.honami-typing-indicator span {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #6366f1;
+	animation: honami-bounce 1.4s ease-in-out infinite;
+}
+
+.honami-typing-indicator span:nth-child(2) {
+	animation-delay: 0.2s;
+	background: #8b5cf6;
+}
+
+.honami-typing-indicator span:nth-child(3) {
+	animation-delay: 0.4s;
+	background: #ec4899;
+}
+
+@keyframes honami-bounce {
+	0%,
+	60%,
+	100% {
+		transform: translateY(0);
+	}
+	30% {
+		transform: translateY(-8px);
+	}
+}
+
+.honami-input-area {
+	padding: 1.5rem 0;
+	animation: honami-fade-in 0.8s ease-out 0.2s backwards;
+}
+
+.honami-input-container {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	background: rgba(15, 23, 42, 0.8);
+	backdrop-filter: blur(20px);
+	border: 1px solid rgba(99, 102, 241, 0.2);
+	border-radius: 16px;
+	transition: all 0.3s ease;
+}
+
+.honami-input-container:focus-within {
+	border-color: rgba(99, 102, 241, 0.4);
+	box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
+}
+
+.honami-input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	outline: none;
+	color: #e0e7ff;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	resize: none;
+	max-height: 120px;
+	font-family: "Noto Sans JP", sans-serif;
+}
+
+.honami-input::placeholder {
+	color: #64748b;
+}
+
+.honami-send-button {
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	border: none;
+	background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+	color: white;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	flex-shrink: 0;
+}
+
+.honami-send-button:hover:not(:disabled) {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+}
+
+.honami-send-button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.honami-input-hint {
+	text-align: center;
+	margin-top: 0.75rem;
+	font-size: 0.75rem;
+	color: #475569;
+}
+
+@media (max-width: 768px) {
+	.honami-main {
+		padding: 1rem;
+	}
+
+	.honami-message-content {
+		max-width: 85%;
+	}
+
+	.honami-header-title {
+		font-size: 1.5rem;
+	}
+
+	.honami-sidebar {
+		width: 100%;
+	}
+}

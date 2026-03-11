@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/db/Shiron.HonamiSystem.DB.csproj" />
+    <Project Path="backend/engine/Shiron.HonamiSystem.Engine.csproj" />
+    <Project Path="backend/sdk/Shiron.HonamiSystem.SDK.csproj" />
+    <Project Path="backend/server/Shiron.HonamiSystem.Server.csproj" />
+  </Folder>
+</Solution>
