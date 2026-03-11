@@ -10,11 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as appRouteRouteImport } from './routes/(app)/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as appWorkflowRouteImport } from './routes/(app)/workflow'
+import { Route as appTxt2imgRouteImport } from './routes/(app)/txt2img'
+import { Route as appOutputsRouteImport } from './routes/(app)/outputs'
+import { Route as appLibraryRouteImport } from './routes/(app)/library'
+import { Route as appChatRouteImport } from './routes/(app)/chat'
+import { Route as appCanvasRouteImport } from './routes/(app)/canvas'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const appRouteRoute = appRouteRouteImport.update({
+  id: '/(app)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -22,30 +33,106 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const appWorkflowRoute = appWorkflowRouteImport.update({
+  id: '/workflow',
+  path: '/workflow',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appTxt2imgRoute = appTxt2imgRouteImport.update({
+  id: '/txt2img',
+  path: '/txt2img',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appOutputsRoute = appOutputsRouteImport.update({
+  id: '/outputs',
+  path: '/outputs',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appLibraryRoute = appLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appChatRoute = appChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => appRouteRoute,
+} as any)
+const appCanvasRoute = appCanvasRouteImport.update({
+  id: '/canvas',
+  path: '/canvas',
+  getParentRoute: () => appRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/canvas': typeof appCanvasRoute
+  '/chat': typeof appChatRoute
+  '/library': typeof appLibraryRoute
+  '/outputs': typeof appOutputsRoute
+  '/txt2img': typeof appTxt2imgRoute
+  '/workflow': typeof appWorkflowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/canvas': typeof appCanvasRoute
+  '/chat': typeof appChatRoute
+  '/library': typeof appLibraryRoute
+  '/outputs': typeof appOutputsRoute
+  '/txt2img': typeof appTxt2imgRoute
+  '/workflow': typeof appWorkflowRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/(app)': typeof appRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/(app)/canvas': typeof appCanvasRoute
+  '/(app)/chat': typeof appChatRoute
+  '/(app)/library': typeof appLibraryRoute
+  '/(app)/outputs': typeof appOutputsRoute
+  '/(app)/txt2img': typeof appTxt2imgRoute
+  '/(app)/workflow': typeof appWorkflowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/canvas'
+    | '/chat'
+    | '/library'
+    | '/outputs'
+    | '/txt2img'
+    | '/workflow'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/canvas'
+    | '/chat'
+    | '/library'
+    | '/outputs'
+    | '/txt2img'
+    | '/workflow'
+  id:
+    | '__root__'
+    | '/'
+    | '/(app)'
+    | '/about'
+    | '/(app)/canvas'
+    | '/(app)/chat'
+    | '/(app)/library'
+    | '/(app)/outputs'
+    | '/(app)/txt2img'
+    | '/(app)/workflow'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  appRouteRoute: typeof appRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
 }
 
@@ -58,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(app)': {
+      id: '/(app)'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof appRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -65,11 +159,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(app)/workflow': {
+      id: '/(app)/workflow'
+      path: '/workflow'
+      fullPath: '/workflow'
+      preLoaderRoute: typeof appWorkflowRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/txt2img': {
+      id: '/(app)/txt2img'
+      path: '/txt2img'
+      fullPath: '/txt2img'
+      preLoaderRoute: typeof appTxt2imgRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/outputs': {
+      id: '/(app)/outputs'
+      path: '/outputs'
+      fullPath: '/outputs'
+      preLoaderRoute: typeof appOutputsRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/library': {
+      id: '/(app)/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof appLibraryRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/chat': {
+      id: '/(app)/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof appChatRouteImport
+      parentRoute: typeof appRouteRoute
+    }
+    '/(app)/canvas': {
+      id: '/(app)/canvas'
+      path: '/canvas'
+      fullPath: '/canvas'
+      preLoaderRoute: typeof appCanvasRouteImport
+      parentRoute: typeof appRouteRoute
+    }
   }
 }
 
+interface appRouteRouteChildren {
+  appCanvasRoute: typeof appCanvasRoute
+  appChatRoute: typeof appChatRoute
+  appLibraryRoute: typeof appLibraryRoute
+  appOutputsRoute: typeof appOutputsRoute
+  appTxt2imgRoute: typeof appTxt2imgRoute
+  appWorkflowRoute: typeof appWorkflowRoute
+}
+
+const appRouteRouteChildren: appRouteRouteChildren = {
+  appCanvasRoute: appCanvasRoute,
+  appChatRoute: appChatRoute,
+  appLibraryRoute: appLibraryRoute,
+  appOutputsRoute: appOutputsRoute,
+  appTxt2imgRoute: appTxt2imgRoute,
+  appWorkflowRoute: appWorkflowRoute,
+}
+
+const appRouteRouteWithChildren = appRouteRoute._addFileChildren(
+  appRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  appRouteRoute: appRouteRouteWithChildren,
   AboutRoute: AboutRoute,
 }
 export const routeTree = rootRouteImport

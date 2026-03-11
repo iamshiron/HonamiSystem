@@ -13,7 +13,6 @@ function RootComponent() {
     return (
         <>
             <Outlet/>
-            <ModeToggle/>
 
             <TanStackDevtools
                 config={{
